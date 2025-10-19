@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prabhatkumar Gond - Channel Partner Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 5%;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 10%;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #1e293b;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 1rem auto;
+        }
+
+        /* About Section */
+        .about {
+            background: #f8fafc;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* Experience Section */
+        .experience-item {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .experience-header h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+
+        .experience-header .duration {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .company {
+            color: #1e293b;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .achievements {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .achievements li {
+            padding: 0.5rem 0 0.5rem 1.5rem;
+            position: relative;
+            color: #475569;
+        }
+
+        .achievements li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: #f8fafc;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .education-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .education-card h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .degree {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin: 0.5rem 0;
+            font-weight: 600;
+        }
+
+        .education-card .year {
+            color: #64748b;
+        }
+
+        /* Awards Section */
+        .awards {
+            background: #f8fafc;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .award-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .award-card:hover {
+            transform: translateX(5px);
+        }
+
+        .award-card h4 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .award-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.3rem;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#awards">Awards</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Prabhatkumar Gond</h1>
+            <h2>Channel Partner Manager | B2B Sales Strategist</h2>
+            <p>Results-oriented professional with expertise in building high-performing channel networks, driving 1400% market penetration, and managing 70+ global partnerships. Passionate about leveraging technology to optimize performance and achieve mutual success.</p>
+            <div class="contact-info">
+                <a href="tel:9892286515">📞 9892286515</a>
+                <a href="mailto:gaurprabhat22@gmail.com">✉️ gaurprabhat22@gmail.com</a>
+                <a href="#location">📍 Mumbai, India</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <p>I'm a results-driven Channel Partner Manager with a proven track record of exceeding sales targets and expanding market reach through strategic partnerships. My expertise lies in building and managing high-performing channel networks, driving revenue growth, and delivering exceptional partner support.</p>
+            <p>With experience spanning SaaS solutions, financial products, and digital marketing, I've successfully onboarded 70+ channel partners globally, achieved a 1400% increase in market penetration, and closed high-value B2B deals that significantly contributed to annual recurring revenue.</p>
+            <p>I'm passionate about identifying operational gaps, implementing data-backed solutions, and fostering long-term relationships that create mutual success for all stakeholders.</p>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <h2>Professional Experience</h2>
+        
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <h3>Channel Partner Manager</h3>
+                    <div class="company">Recaho Digital Pvt Ltd</div>
+                </div>
+                <div class="duration">Feb 2023 - Present</div>
+            </div>
+            <ul class="achievements">
+                <li>Drove a 1400% increase in market penetration by spearheading strategic sales initiatives across multiple regions</li>
+                <li>Built and onboarded a network of 70+ channel partners globally through extensive market research and targeted recruitment strategies</li>
+                <li>Negotiated and closed high-value B2B deals, contributing significantly to annual recurring revenue (ARR)</li>
+                <li>Collaborated with internal stakeholders across sales, marketing, and product development to align channel partner strategies</li>
+                <li>Designed and implemented structured onboarding and training programs for successful go-to-market execution</li>
+                <li>Rolled out targeted incentive and loyalty programs, resulting in increased sales and improved partner satisfaction</li>
+                <li>Identified operational gaps and implemented data-backed solutions to improve partner engagement</li>
+            </ul>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <h3>Senior Sales Officer</h3>
+                    <div class="company">IIFL Home Finance Limited</div>
+                </div>
+                <div class="duration">Jun 2021 - Jan 2023</div>
+            </div>
+            <ul class="achievements">
+                <li>Developed and executed regional sales strategies for financial products, focusing on customer education and retention</li>
+                <li>Engaged with key decision-makers to present tailored financial solutions, converting B2B referrals into loyal clients</li>
+                <li>Delivered consultative sales presentations, leading to increased conversions and improved customer satisfaction</li>
+                <li>Managed both digital and offline lead generation channels, significantly boosting conversion rates</li>
+                <li>Built and maintained strong client relationships, resulting in high client retention rates</li>
+                <li>Recognized as a Top Performer within the first six months for exceeding sales targets</li>
+            </ul>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <h3>Growth Hacker (Internship)</h3>
+                    <div class="company">Digital Monster</div>
+                </div>
+                <div class="duration">Apr 2020 - Jun 2020</div>
+            </div>
+            <ul class="achievements">
+                <li>Implemented link building strategies to improve website visibility and organic search rankings</li>
+                <li>Utilized organic promotion techniques to increase brand awareness and generate leads</li>
+                <li>Identified key influencers to collaborate with on marketing campaigns</li>
+                <li>Developed and executed outreach and campaign plans to drive user acquisition and engagement</li>
+            </ul>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div>
+                    <h3>Program Fellow</h3>
+                    <div class="company">Pratham Infotech Foundation</div>
+                </div>
+                <div class="duration">Nov 2018 - Aug 2019</div>
+            </div>
+            <ul class="achievements">
+                <li>Provided basic IT training to underprivileged youth, equipping them with valuable employment skills</li>
+                <li>Conducted soft skills sessions to enhance communication and interpersonal abilities</li>
+                <li>Collected and analyzed data to report on program effectiveness and identify improvement areas</li>
+                <li>Organized community campaigns to raise awareness and promote program participation</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <h2>Skills & Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Sales & Business Development</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Enterprise Sales</span>
+                    <span class="skill-tag">Consultative Selling</span>
+                    <span class="skill-tag">Channel Sales</span>
+                    <span class="skill-tag">B2B Strategy</span>
+                    <span class="skill-tag">Account Management</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Technology & Tools</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">SaaS Solutions</span>
+                    <span class="skill-tag">Cloud Platforms</span>
+                    <span class="skill-tag">LinkedIn Sales Navigator</span>
+                    <span class="skill-tag">CRM (Bitrix/ZOHO)</span>
+                    <span class="skill-tag">Generative AI</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Strategic & Analytical</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Strategic Partnerships</span>
+                    <span class="skill-tag">RFP Management</span>
+                    <span class="skill-tag">Advanced Excel</span>
+                    <span class="skill-tag">Design Thinking</span>
+                    <span class="skill-tag">Digital Marketing</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Communication & Leadership</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Executive Communication</span>
+                    <span class="skill-tag">Product Demos</span>
+                    <span class="skill-tag">Cross-functional Collaboration</span>
+                    <span class="skill-tag">PowerPoint</span>
+                    <span class="skill-tag">Canva</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="education" id="education">
+        <h2>Education</h2>
+        <div class="education-grid">
+            <div class="education-card">
+                <h3>DR. DY PATIL UNIVERSITY</h3>
+                <div class="degree">MBA - Marketing & Operations</div>
+                <div class="year">2021</div>
+            </div>
+
+            <div class="education-card">
+                <h3>MUMBAI UNIVERSITY</h3>
+                <div class="degree">BSc - Biotechnology</div>
+                <div class="year">2018</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="awards" id="awards">
+        <h2>Awards & Accomplishments</h2>
+        <div class="awards-grid">
+            <div class="award-card">
+                <h4>🌟 70+ Channel Partners Created</h4>
+                <p>Built global partnership network for Recaho within one year, significantly expanding market reach and revenue potential</p>
+            </div>
+
+            <div class="award-card">
+                <h4>🏆 Top Performer - IIFL Home Finance</h4>
+                <p>Recognized for exceeding sales targets and contributing to company growth</p>
+            </div>
+
+            <div class="award-card">
+                <h4>🥇 Gold Medal - Entrepreneurship Program</h4>
+                <p>Awarded for demonstrating strong entrepreneurial skills and innovative thinking</p>
+            </div>
+
+            <div class="award-card">
+                <h4>🥊 Gold Medal - State Level Unifight Boxing</h4>
+                <p>10+ sports achievements showcasing dedication, discipline, and competitive spirit</p>
+            </div>
+
+            <div class="award-card">
+                <h4>🤝 NSS Leadership</h4>
+                <p>Led 17+ volunteering events, demonstrating leadership qualities and commitment to community service</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Prabhatkumar Gond. All rights reserved.</p>
+        <p>Languages: English | Hindi | Marathi</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.experience-item, .skill-category, .education-card, .award-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
